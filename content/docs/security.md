@@ -87,7 +87,7 @@ before every release. Use a strong model for the release review. Claude Code als
 security. A release is blocked while the security policy or the threat model still contains unfilled
 `TODO` markers.
 
-A release is also blocked without a recorded review of its version (REQ-176). `xaden project release` stops before it
+A release is also blocked without a recorded review of its version. `xaden project release` stops before it
 changes anything unless the folder `xaden/security-reviews/` holds a Markdown file with the new version in its name, for example
 `2026-12-03-pre-release-0.9.3.md`. Save the report of the review there under that name, commit it, then release. The match is on the
 whole version, so a report of `0.9.3` does not count for `0.9.30`. No setting switches the check off. A project that has no such file
