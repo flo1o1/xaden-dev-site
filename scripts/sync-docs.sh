@@ -128,6 +128,8 @@ rewrite_for_readers() {
     s/--brief REQ-003 feature/--brief <requirement> feature/g;
     s/index, REQ-003, prompt/index, the named requirement, prompt/g;
     s/changelog\.d\/REQ-[0-9]+-docs\.md/changelog.d\/<requirement>-docs.md/g;
+    s/\(`template\/scripts\/forgejo-timeline\.sh` turns/(a script of Xaden turns/g;
+    s/the reasons are in `xaden\/decisions\/0002-forgejo-settings-check\.md`/the reasons are in a decision record of the Xaden repository/g;
   '
 }
 
@@ -142,7 +144,8 @@ assistant_commands() {
     s{\| You want to \| Claude Code \| Tell another assistant to run \|\n\|[-|]+\|\n}{| You want to | Run |\n|-------------|-----|\n};
     s{^\| ([^|\n]+) \| `/([a-z-]+)` \| `xaden prompt ([a-z-]+)` \|$}{| $1 | \{\{< cmd "$2" "$3" >\}\} |}mg;
     # sentences
-    s{In Claude Code, type `/xaden-release` for the checklist the assistant follows, including the security review before every release\. In any\nother assistant, tell it to run `xaden prompt release`\.}{For the checklist the assistant follows, including the security review before every release, use \{\{< cmd "xaden-release" "release" >\}\}.};
+    # the sentences between the command and "In any" stay (for example where to save the review report)
+    s{In Claude Code, type `/xaden-release` for the checklist the assistant follows, including the security review before every release\.((?: [^\n]*?)?) In any\nother assistant, tell it to run `xaden prompt release`\.}{For the checklist the assistant follows, including the security review before every release, use \{\{< cmd "xaden-release" "release" >\}\}.$1};
     s{In Claude Code, type\n`/xaden-feature <what users can do afterwards>`; in any other assistant, tell it to run `xaden prompt feature`\.}{Then start a feature with \{\{< cmd "xaden-feature" "feature" "<what users can do afterwards>" >\}\}.};
   '
 }
@@ -306,7 +309,7 @@ main() {
     date="${entry#*|}"
     preview=true
   else
-    printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' || die "REQ-006: '$tag' is not a release tag like v1.2.3"
+    grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$tag" || die "REQ-006: '$tag' is not a release tag like v1.2.3"
     has_command curl || die "curl not found"
     info "download $XADEN_REPOSITORY $tag"
     curl -fsSL "https://github.com/$XADEN_REPOSITORY/archive/refs/tags/$tag.tar.gz" |

@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+### Changed
+- Reference: `xaden project adopt --workflow` and the `workflow` setting (replacing `--worktrees` and `--no-worktrees`), `xaden project adopt --settings-review`, `xaden project add-preset --only` and its handling of existing tool configuration, `xaden check --report` and `--verify-report`, the `delegate.<kind>` setting, `.git/xaden/last-check`, and the settings workflow on Forgejo Actions (Xaden REQ-178, REQ-181, REQ-182, REQ-183, REQ-184, REQ-185).
+
+### Fixed
+- The release guide renders again: the rewrite of its assistant commands keeps the sentence on where to save the security review report.
+
 ## [0.9.1] - 2026-11-14
 
 ### Changed

@@ -73,8 +73,8 @@ Adds Xaden to the repository you are in, on a new branch and worktree. Run it in
 
 ```text
 xaden project adopt [--scan | --plan] [--init] [--yes] [--assistants <list>] [--mode <mode>]
-            [--check <kind>=<command>]... [--preset | --no-preset] [--skip-hooks] [--skip-ci]
-            [--commit-convention <conventional|other>]
+            [--check <kind>=<command>]... [--preset | --no-preset] [--workflow <worktrees|branches>] [--skip-hooks] [--skip-ci]
+            [--commit-convention <conventional|other>] [--settings-review <solo|team>]
 ```
 
 | Option | Meaning |
@@ -87,8 +87,10 @@ xaden project adopt [--scan | --plan] [--init] [--yes] [--assistants <list>] [--
 | `--mode advisory\|changed-files\|strict` | Mode of the checks. Default: `changed-files`. |
 | `--check <kind>=<command>` | Name a check command the scan did not find, for example `--check test="make verify"`. Repeatable. |
 | `--preset`, `--no-preset` | Add Xaden's preset for Python or Node as a separate commit, or never. Without either, a terminal gets a question. |
+| `--workflow worktrees\|branches` | How changes are worked on (`workflow` in [Configuration]({{< relref "docs/reference/configuration" >}})). `worktrees`: one worktree per change, and a `worktrees/` folder in its own commit. `branches`: one branch at a time in the main checkout. Without it, a terminal gets a question; `--yes` and no terminal keep `worktrees` without the folder. |
 | `--skip-hooks`, `--skip-ci` | Do not chain into the git hooks, or do not add the workflow. |
 | `--commit-convention conventional\|other` | Overrides what the scan reads from the history. Without it the scan shows its evidence, for example `conventional (3 of 3 subjects)`. |
+| `--settings-review solo\|team` | Answers in advance whether the commit author may accept their own check-settings changes (`settings-review` in [Configuration]({{< relref "docs/reference/configuration" >}})). Without it, a history with at most one author gets the question; with `--yes` or without a terminal nothing is set and Xaden names the option. |
 
 A new adoption expects `audit` for a Python or Node repository and `security` for Python (`expect` in `xaden/xaden.conf`): until a command maps them they are gaps. See [Configuration]({{< relref "docs/reference/configuration" >}}).
 
@@ -273,11 +275,13 @@ Guide: [Release a version]({{< relref "docs/developer-guide/release-a-version" >
 Adds Xaden's preset for a stack to an adopted project.
 
 ```text
-xaden project add-preset <python|node>
+xaden project add-preset <python|node> [--only <tool,...>]
 ```
 
 Writes the preset's configuration files at the repository root (never over a file you have), maps the check commands in `xaden/xaden.conf`
 and prints the command that installs the tools. Python: `ruff.toml`, `mypy.ini`, `requirements-dev.txt`. Node: `eslint.config.mjs`. It maps the kinds that have no command yet: `lint`, `typecheck` and `test`, and also `audit` (`pip-audit`, or `npm audit --audit-level=high` for Node) and, for Python, `security` (`bandit -q -r . -x ./.venv,./node_modules,./tests`), each with `findings-status = 1`. `expect` is not changed.
+
+A tool you configure elsewhere keeps that configuration: with `[tool.ruff]` in `pyproject.toml`, `[mypy]` in `setup.cfg`, `[tool.mypy]`, `.eslintrc*`, another `eslint.config.*` or `eslintConfig` in `package.json`, Xaden writes no file for that tool, names where it found the configuration and still maps its check. `--only` takes part of a preset: only the named tools' files are written and only their checks mapped (Python: `ruff`, `mypy`, `pytest`, `pip-audit`, `bandit`; Node: `eslint`, `node-test`, `tsc`, `npm-audit`). The run ends with a list of the files written, the files skipped and why, and the checks mapped.
 
 Guide: [Check modes and baselines]({{< relref "docs/developer-guide/check-modes-and-baselines" >}}).
 ## `xaden project check`
@@ -285,7 +289,7 @@ Guide: [Check modes and baselines]({{< relref "docs/developer-guide/check-modes-
 Runs the project's checks. Shortcut: `xaden check` does the same, with the same options and exit codes.
 
 ```text
-xaden project check [--staged] [--strict] [--release]
+xaden project check [--staged] [--strict] [--release] [--report] | --verify-report <file>
 ```
 
 | Option | Meaning |
@@ -294,6 +298,8 @@ xaden project check [--staged] [--strict] [--release]
 | `--staged` | The pre-commit subset: staged files only, offline. |
 | `--release` | The release gate: the full run, and an unfilled `TODO` marker in `SECURITY.md` or `xaden/threat-model.md`, or a requirement placeholder, fails it. Not with `--staged`. Run it before you ask for a release. |
 | `--strict` | A missing tool is a failure instead of a skipped check. CI uses it. `missing-tools = fail` in `xaden/xaden.conf` does the same for every run. |
+| `--report` | After the full run, print the checks of the `COMPLETION REPORT` from its results: each check with its state (passed, failed, warned, skipped, delegated), up to five quoted lines of each failing check and the reason of each skipped one. |
+| `--verify-report <file>` | Run nothing. Fail when the report in the file does not match the last full run (a check reported as passed that failed or never ran, a skipped check reported as run, a check left out), or when that run is older than the current commit or working tree. |
 
 The full run also prints `NOT COVERED:` for each audit Xaden knows for your stack and nothing maps; see [Configuration]({{< relref "docs/reference/configuration" >}}).
 

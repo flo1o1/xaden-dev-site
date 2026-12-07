@@ -35,6 +35,7 @@ findings-status.audit = 1
 | `version` | `MAJOR.MINOR.PATCH` | The Xaden version the project pins. The tooling that runs is this version; `xaden core doctor` compares it with the installed one. |
 | `checksum` | 64 hexadecimal characters | SHA-256 of the paths and contents of the pinned release. A download is installed only if it matches. |
 | `mode` | `advisory`, `changed-files`, `strict` | What a new finding does. See below. Default when missing: `strict`. |
+| `workflow` | `worktrees`, `branches` | How changes are worked on. `worktrees` (default): one worktree per change, in the `worktrees/` folder. `branches`: one branch at a time in the main checkout, for a project whose running system sees only that folder (a container with a bind mount, fixed ports, a local database, a device); the rules in `xaden/RULES.md` then never ask for a worktree, and a second change waits until the first is pushed. Any other value fails `xaden check`. After a change, run `xaden project rules`. |
 | `commit-convention` | `conventional`, `other` | `conventional` enforces Conventional Commits and the `Refs:` trailer, in the commit hook and in CI; `other` lets the `Refs:` checks only advise. `xaden project adopt` reads it from the history: `conventional` with no history, with at least 60 percent of the last 30 subjects (from 5 commits on) or with every subject (fewer than 5 commits) following Conventional Commits; otherwise `other`. A full `xaden check` prints a `TIP:` while it is `other`. |
 | `assistants` | comma-separated names, or `none` | The assistants the team uses. `claude` means `CLAUDE.md` exists with the line `@AGENTS.md`. |
 | `missing-tools` | `skip`, `fail` | What a check does when its tool is not installed. `skip` (default): the check is skipped and the run ends INCOMPLETE with exit status 0. `fail`: a missing tool fails the run, locally and in the pre-commit, as `--strict` and CI already do. Any other value stops the run. Changing it in a pull request needs the `xaden-settings-accepted` label. |
@@ -49,6 +50,7 @@ findings-status.audit = 1
 | `aidd-assistants` | comma-separated names | The assistants the framework was installed for. Written and removed with `aidd-cli`. |
 | `aidd-integrity` | `sha512-...` | The integrity npm must answer for `aidd-cli`. Before the framework's installer runs, Xaden asks npm again; a different answer, or none, stops the command. Written and removed with `aidd-cli`. |
 | `aidd-commit` | a commit hash | The commit the release tag `aidd-release` must point at. Checked together with `aidd-integrity`. Written and removed with `aidd-cli`. |
+| `delegate.<kind>` | `ci:<job-id>` | The check `<kind>` runs only in a job of your own CI, for example `delegate.e2e = ci:integration`. `xaden check` prints `DELEGATED: <kind> (CI job <job-id>: <state>)` and never counts it as passed; it closes the gap of `expect`. The job must exist in a workflow under `.github/workflows/` or `.forgejo/workflows/`: a missing one fails in `strict` mode, with `--strict` and in CI, and warns otherwise. The state: with `gh` the job's result for the current commit (`passed`, `failed`, `pending`, `not run for this commit`), without `gh` `not verified`, in CI `runs in this CI`. Only a required status check on the job guards the merge. |
 | `check.<name>` | a shell command | A check Xaden runs from the repository root, for example `check.test = npm test`. The name is lowercase letters, digits and hyphens. The kinds Xaden knows are listed under Check kinds below. |
 
 ## Modes
@@ -62,7 +64,7 @@ findings-status.audit = 1
 A finding that is in the baseline never fails a check. A failure that names no file (a failing test) cannot be baselined: `advisory` warns,
 the other modes fail. Changing `mode` is an approval point.
 
-In a pull request run, CI compares `mode`, `hook-checks`, `expect`, `check.*`, `findings-status.*`, `require-signature`, `settings-review`, `version`, `checksum`, the baselines
+In a pull request run, CI compares `mode`, `workflow`, `missing-tools`, `hook-checks`, `expect`, `check.*`, `findings-status.*`, `delegate.*`, `require-signature`, `settings-review`, `version`, `checksum`, the baselines
 and both `.github/workflows/xaden.yml` and `.github/workflows/xaden-settings.yml` with the merge base. A difference fails the run (`check settings changed`)
 before any mapped command runs, until someone other than the author (with `settings-review = solo`: the author too) adds the label `xaden-settings-accepted` to the pull request after its last push. A baseline that grew counts as a change.
 
@@ -70,6 +72,8 @@ The separate `xaden-settings.yml` workflow runs on `pull_request_target` from th
 It reads the pull request as Git data; it does not check out or execute its files. The `settings` job must be a required status check
 on the default branch for this independent gate to block a merge. Older projects need the workflow offered by `xaden project pin` as
 `xaden-settings.yml-dist`; see [Troubleshooting]({{< relref "docs/troubleshooting#ci-fails-with-check-settings-changed" >}}).
+
+On Forgejo Actions the same `xaden-settings.yml` works: Forgejo also runs `pull_request_target` from the default branch, and the workflow reads the pull request's timeline from the Forgejo API with `curl` instead of `gh`. The main workflow `xaden.yml` is not adapted to Forgejo yet, and the Forgejo path is tested against the API's format, not yet on a Forgejo instance.
 
 In the pre-commit hook a `check.*` line that differs from the last commit runs only after a yes.
 
