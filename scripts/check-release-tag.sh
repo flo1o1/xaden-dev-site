@@ -11,7 +11,7 @@ source "$SCRIPTS/lib.sh"
 
 main() {
   local tag=${1:-} newest
-  printf '%s' "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9]{4})?$' || die "REQ-023: '$tag' is not a site release tag like v1.2.3 or v1.2.3-0001"
+  grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9]{4})?$' <<<"$tag" || die "REQ-023: '$tag' is not a site release tag like v1.2.3 or v1.2.3-0001"
   [ "$tag" = "v$(tr -d '[:space:]' <"$ROOT/VERSION")" ] || die "REQ-023: tag $tag does not match VERSION $(tr -d '[:space:]' <"$ROOT/VERSION")"
   newest="$(git -C "$ROOT" tag -l 'v*' | newest_site_tag)"
   [ "$newest" = "$tag" ] || die "REQ-023: $tag is not the newest release tag ($newest); only the newest one publishes"
