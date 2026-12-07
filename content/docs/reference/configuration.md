@@ -35,6 +35,7 @@ findings-status.audit = 1
 | `version` | `MAJOR.MINOR.PATCH` | The Xaden version the project pins. The tooling that runs is this version; `xaden core doctor` compares it with the installed one. |
 | `checksum` | 64 hexadecimal characters | SHA-256 of the paths and contents of the pinned release. A download is installed only if it matches. |
 | `mode` | `advisory`, `changed-files`, `strict` | What a new finding does. See below. Default when missing: `strict`. |
+| `workflow` | `worktrees`, `branches` | How changes are worked on. `worktrees` (default): one worktree per change, in the `worktrees/` folder. `branches`: one branch at a time in the main checkout, for a project whose running system sees only that folder (a container with a bind mount, fixed ports, a local database, a device); the rules in `xaden/RULES.md` then never ask for a worktree, and a second change waits until the first is pushed. Any other value fails `xaden check`. After a change, run `xaden project rules`. |
 | `commit-convention` | `conventional`, `other` | `conventional` enforces Conventional Commits and the `Refs:` trailer, in the commit hook and in CI; `other` lets the `Refs:` checks only advise. `xaden project adopt` reads it from the history: `conventional` with no history, with at least 60 percent of the last 30 subjects (from 5 commits on) or with every subject (fewer than 5 commits) following Conventional Commits; otherwise `other`. A full `xaden check` prints a `TIP:` while it is `other`. |
 | `assistants` | comma-separated names, or `none` | The assistants the team uses. `claude` means `CLAUDE.md` exists with the line `@AGENTS.md`. |
 | `missing-tools` | `skip`, `fail` | What a check does when its tool is not installed. `skip` (default): the check is skipped and the run ends INCOMPLETE with exit status 0. `fail`: a missing tool fails the run, locally and in the pre-commit, as `--strict` and CI already do. Any other value stops the run. Changing it in a pull request needs the `xaden-settings-accepted` label. |
@@ -63,7 +64,7 @@ findings-status.audit = 1
 A finding that is in the baseline never fails a check. A failure that names no file (a failing test) cannot be baselined: `advisory` warns,
 the other modes fail. Changing `mode` is an approval point.
 
-In a pull request run, CI compares `mode`, `missing-tools`, `hook-checks`, `expect`, `check.*`, `findings-status.*`, `delegate.*`, `require-signature`, `settings-review`, `version`, `checksum`, the baselines
+In a pull request run, CI compares `mode`, `workflow`, `missing-tools`, `hook-checks`, `expect`, `check.*`, `findings-status.*`, `delegate.*`, `require-signature`, `settings-review`, `version`, `checksum`, the baselines
 and both `.github/workflows/xaden.yml` and `.github/workflows/xaden-settings.yml` with the merge base. A difference fails the run (`check settings changed`)
 before any mapped command runs, until someone other than the author (with `settings-review = solo`: the author too) adds the label `xaden-settings-accepted` to the pull request after its last push. A baseline that grew counts as a change.
 
