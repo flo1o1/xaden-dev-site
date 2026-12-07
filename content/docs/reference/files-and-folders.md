@@ -65,6 +65,7 @@ Xaden's blocks are delimited by `<!-- xaden:begin -->` and `<!-- xaden:end -->` 
 | Where | What |
 |-------|------|
 | `.git/hooks/pre-commit`, `.git/hooks/commit-msg` | a block that calls `xaden hook` (plain git, pre-commit, lefthook). Not shared by git; `xaden project setup` creates it in each clone. |
+| `.git/xaden/last-check` | the results of the last full `xaden check`, read by `--report` and `--verify-report`. Never committed; each worktree has its own. |
 | `.git/xaden-update-check` | the cached result of `xaden core upgrade --check --if-due`. Never committed; every worktree of the clone shares it. |
 
 ## On a machine
