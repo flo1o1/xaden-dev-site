@@ -36,9 +36,9 @@ main() {
   if [ "$what" = "republish" ]; then
     next="$(next_sequence "$current")"
   else
-    printf '%s' "$what" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || die "usage: scripts/release-site.sh <X.Y.Z> | republish"
+    grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' <<<"$what" || die "usage: scripts/release-site.sh <X.Y.Z> | republish"
     version_is_higher "$what" "$current" || die "REQ-023: $what is not higher than the current version $current"
-    xaden_tags | grep -qx "v$what" || die "REQ-023: Xaden has no release tag v$what; release Xaden first"
+    grep -qx "v$what" < <(xaden_tags) || die "REQ-023: Xaden has no release tag v$what; release Xaden first"
     next=$what
   fi
   # die exits without ERR, so an EXIT trap restores the files unless the commit was made

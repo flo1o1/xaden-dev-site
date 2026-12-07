@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ### Fixed
 - The release guide renders again: the rewrite of its assistant commands keeps the sentence on where to save the security review report.
+- The site scripts and the commit-msg hook read grep input from a here-string instead of a pipe, so shellcheck 0.12 (SC2337) passes and `grep -q` cannot fail a pipefail check by a race.
 
 ## [0.9.1] - 2026-11-14
 

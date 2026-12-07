@@ -22,12 +22,12 @@ is_commit() { git -C "$ROOT" rev-parse -q --verify "$1^{commit}" >/dev/null 2>&1
 ci_range() {
   local default_branch="${DEFAULT_BRANCH:-main}" base
   if [ "${EVENT_NAME:-}" = "pull_request" ]; then
-    printf '%s' "${BASE_REF:-}" | grep -Eq '^[A-Za-z0-9._/-]+$' || die "invalid BASE_REF: ${BASE_REF:-<empty>}"
+    grep -Eq '^[A-Za-z0-9._/-]+$' <<<"${BASE_REF:-}" || die "invalid BASE_REF: ${BASE_REF:-<empty>}"
     printf 'origin/%s..HEAD' "$BASE_REF"
     return 0
   fi
-  if printf '%s' "${BEFORE_SHA:-}" | grep -Eq '^[0-9a-f]{40}$' &&
-     printf '%s' "$BEFORE_SHA" | grep -vq '^0*$' && is_commit "$BEFORE_SHA"; then
+  if grep -Eq '^[0-9a-f]{40}$' <<<"${BEFORE_SHA:-}" &&
+     grep -vq '^0*$' <<<"$BEFORE_SHA" && is_commit "$BEFORE_SHA"; then
     printf '%s..HEAD' "$BEFORE_SHA"
     return 0
   fi

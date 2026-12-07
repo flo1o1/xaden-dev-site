@@ -59,10 +59,10 @@ check_no_foreign_origins() {
 # check_no_inline_script: REQ-012, only script files from the site itself are allowed
 # (the policy says script-src 'self'); any inline script or event handler fails.
 check_no_inline_script() {
-  if grep -rhoE '<script[^>]*>' "$OUTPUT_DIR" --include='*.html' | grep -qv 'src='; then
+  if grep -qv 'src=' < <(grep -rhoE '<script[^>]*>' "$OUTPUT_DIR" --include='*.html'); then
     die "REQ-012: a built page contains an inline <script>"
   fi
-  if grep -rlE '[[:space:]]on[a-z]+=' "$OUTPUT_DIR" --include='*.html' | grep -q .; then
+  if grep -q . < <(grep -rlE '[[:space:]]on[a-z]+=' "$OUTPUT_DIR" --include='*.html'); then
     die "REQ-012: a built page contains an inline event handler"
   fi
 }
