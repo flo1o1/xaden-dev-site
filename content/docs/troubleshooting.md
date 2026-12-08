@@ -107,7 +107,7 @@ Find your symptom, read the cause, apply the fix. Exit codes are listed in [Exit
 
 **Cause:** the pull request changes `mode`, `hook-checks`, `expect`, a `check.*` or `findings-status.*` line, `require-signature`, the pin, a baseline (it grew) or either Xaden workflow (`xaden.yml` or `xaden-settings.yml`). No mapped command ran, so a changed command line never executed unread.
 **Fix:** read the changed lines the run prints. If the change is wanted, a person other than the pull request's author (with `settings-review = solo` in `xaden/xaden.conf`: the author too) adds the label `xaden-settings-accepted` after the last push. Without `solo`, a label from the author, one added before the last push, or one that is removed again does not count.
-For an older project, `xaden project pin` offers the independent settings workflow as `.github/workflows/xaden-settings.yml-dist`.
+For an older project, `xaden project pin` offers the independent settings workflow as `xaden-settings.yml-dist` in the workflow folder (`.github/workflows/`, on Forgejo `.forgejo/workflows/`).
 Review it, rename it to `xaden-settings.yml`, merge it into the default branch, and make its `settings` job a required status check.
 It runs from the base branch on `pull_request_target`, using the Xaden pinned there and reading the pull request only as Git data.
 The separate `xaden.yml-dist` candidate updates the main CI workflow; accepting that file alone does not install the independent settings gate.
@@ -192,5 +192,5 @@ The separate `xaden.yml-dist` candidate updates the main CI workflow; accepting 
 
 ### The CI job fails at "Install Xaden"
 
-**Cause:** the downloaded Xaden does not match `XADEN_CHECKSUM` in `.github/workflows/xaden.yml`, or the version tag does not exist.
+**Cause:** the downloaded Xaden does not match `XADEN_CHECKSUM` in `xaden.yml` (`.github/workflows/` or `.forgejo/workflows/`), or the version tag does not exist.
 **Fix:** the version and checksum in the workflow must equal `version` and `checksum` in `xaden/xaden.conf`. `xaden project pin` updates both.

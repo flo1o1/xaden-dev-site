@@ -25,6 +25,8 @@ CLAUDE.md               Claude-specific instructions and the line @AGENTS.md, no
 .github/workflows/xaden-settings.yml   the independent settings gate, run from the base branch
 ```
 
+On Forgejo (`forge = forgejo` in `xaden/xaden.conf`, or an `origin` host other than github.com) the workflows are in `.forgejo/workflows/` instead.
+
 New projects also get a `README.md`, `.gitignore`, `VERSION`, `CHANGELOG.md` and `SECURITY.md`; those belong to the project, not to Xaden.
 
 New and adopted projects ignore both requirement indexes in `xaden/requirements/.gitignore`. Requirement files are the source of truth;
