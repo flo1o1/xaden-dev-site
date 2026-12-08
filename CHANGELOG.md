@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Reference, Security and Troubleshooting: the label `xaden-settings-accepted` counts from the author too; `settings-review` and `--settings-review` are gone (Xaden REQ-190, code PR 174).
 
 ### Fixed
+- Guide pages no longer show a requirement range such as "(REQ-186 to REQ-188)": the reader rewrite also drops ranges and "and" lists.
 - The release guide renders again: the rewrite of its assistant commands keeps the sentence on where to save the security review report.
 - The site scripts and the commit-msg hook read grep input from a here-string instead of a pipe, so shellcheck 0.12 (SC2337) passes and `grep -q` cannot fail a pipefail check by a race.
 
