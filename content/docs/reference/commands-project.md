@@ -74,7 +74,7 @@ Adds Xaden to the repository you are in, on a new branch and worktree. Run it in
 ```text
 xaden project adopt [--scan | --plan] [--init] [--yes] [--assistants <list>] [--mode <mode>]
             [--check <kind>=<command>]... [--preset | --no-preset] [--workflow <worktrees|branches>] [--skip-hooks] [--skip-ci]
-            [--commit-convention <conventional|other>] [--settings-review <solo|team>]
+            [--commit-convention <conventional|other>]
 ```
 
 | Option | Meaning |
@@ -90,7 +90,6 @@ xaden project adopt [--scan | --plan] [--init] [--yes] [--assistants <list>] [--
 | `--workflow worktrees\|branches` | How changes are worked on (`workflow` in [Configuration]({{< relref "docs/reference/configuration" >}})). `worktrees`: one worktree per change, and a `worktrees/` folder in its own commit. `branches`: one branch at a time in the main checkout. Without it, a terminal gets a question; `--yes` and no terminal keep `worktrees` without the folder. |
 | `--skip-hooks`, `--skip-ci` | Do not chain into the git hooks, or do not add the workflow. |
 | `--commit-convention conventional\|other` | Overrides what the scan reads from the history. Without it the scan shows its evidence, for example `conventional (3 of 3 subjects)`. |
-| `--settings-review solo\|team` | Answers in advance whether the commit author may accept their own check-settings changes (`settings-review` in [Configuration]({{< relref "docs/reference/configuration" >}})). Without it, a history with at most one author gets the question; with `--yes` or without a terminal nothing is set and Xaden names the option. |
 
 A new adoption expects `audit` for a Python or Node repository and `security` for Python (`expect` in `xaden/xaden.conf`): until a command maps them they are gaps. See [Configuration]({{< relref "docs/reference/configuration" >}}).
 
