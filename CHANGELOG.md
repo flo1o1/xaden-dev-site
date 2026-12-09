@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-09
+
 ### Changed
 - Guides of Xaden 0.10.1: "Add Xaden to a repository", section "On Forgejo", after the first run on a self-hosted instance (actionlint runner labels, branch protection after the adopt pull request, tea token scopes, LC_ALL=C).
 
