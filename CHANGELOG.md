@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [0.10.2] - 2026-12-10
+
 ### Changed
 - Reference, configuration: the Forgejo path ran end to end on a self-hosted instance; the note that it had not yet run on one is gone.
 - Guides of Xaden 0.10.2: "Work on Xaden" says pull requests run CI on Linux only and macOS runs after the merge (REQ-192); "Add Xaden to a repository" and "What Xaden checks" record the finished Forgejo run (REQ-189).
