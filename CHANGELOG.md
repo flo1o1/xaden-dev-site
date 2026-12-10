@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-10
+
 ### Changed
 - Reference: Xaden writes no `CLAUDE.md` any more; Claude Code reads `AGENTS.md` itself, and adopt and pin move a root `CLAUDE.md` into `AGENTS.md` (Xaden REQ-193). This repository's rule file is now `AGENTS.md`.
 
