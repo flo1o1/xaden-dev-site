@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ## [Unreleased]
 
+### Changed
+- Reference, configuration: the Forgejo path ran end to end on a self-hosted instance; the note that it had not yet run on one is gone.
+
 ## [0.10.1] - 2026-12-09
 
 ### Changed
