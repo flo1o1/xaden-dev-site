@@ -59,7 +59,7 @@ xaden project create --autopilot [--stack python|node] [--assistants <list>] [--
 | `<dir>` | The folder to create. Default: `./<name>`. |
 | `--autopilot` | Add the stack's preset and print one plan; ask once before anything is created. |
 | `--stack python\|node` | The stack for autopilot. Without it, autopilot asks (in a terminal) or stops. |
-| `--assistants <list>` | Comma-separated assistants. `claude` adds `CLAUDE.md` with the line `@AGENTS.md`. Without it, a terminal gets a question and a script gets no `CLAUDE.md`. |
+| `--assistants <list>` | Comma-separated assistants. `claude` adds the Claude Code slash commands; Claude Code 2.1.277 and later reads `AGENTS.md` itself, so Xaden writes no `CLAUDE.md`. Without it, a terminal gets a question and a script gets no commands. A root `CLAUDE.md` that exists moves into `AGENTS.md` and is deleted, whichever assistants are picked. |
 | `--remote <url>` | The remote Git URL, added as `origin`. Without it, a terminal gets a question (`skip` adds none) and a script gets no remote. Accepted: `https://host/path`, `ssh://host/path`, `user@host:path`, never with a password in the address; `ext::`, `file:` and options are refused. Xaden only runs `git remote add`: it never contacts the URL and never pushes. An invalid flag stops before anything is created; an invalid typed answer is skipped with a warning. |
 
 Exit status: `0` created, or nothing changed because you answered no or there is no terminal for autopilot; `2` the folder already holds

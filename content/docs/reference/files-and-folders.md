@@ -20,7 +20,7 @@ xaden/
   threat-model.md       written at kickoff (new projects start with a template)
 AGENTS.md               shared project rules outside a marked block that points to xaden/RULES.md
 .aidd/                  optional: the AI-Driven Dev framework, written by `xaden aidd enable`; AGENTS.md then holds a second block, marked xaden:aidd
-CLAUDE.md               Claude-specific instructions and the line @AGENTS.md, not duplicate shared rules
+.claude/commands/       Claude Code slash commands, for Claude users
 .github/workflows/xaden.yml            the CI job, pinned to a version and checksum
 .github/workflows/xaden-settings.yml   the independent settings gate, run from the base branch
 ```
@@ -39,7 +39,8 @@ Git data. Its `settings` job must be a required status check on the default bran
 as `xaden-settings.yml-dist`. See [Configuration]({{< relref "docs/reference/configuration" >}}).
 
 Shared project rules belong in `AGENTS.md` outside the Xaden markers. Link longer project-owned documents from there instead of duplicating
-them in `CLAUDE.md`. Xaden owns only its marked block; `xaden/RULES.md` is generated from the pinned version and must not be edited.
+them. Keep no `CLAUDE.md`: while one exists in the project or a folder above it, Claude Code (2.1.277 and later) skips every `AGENTS.md`.
+`xaden project adopt` and `xaden project pin` move the text of a root `CLAUDE.md` to the end of `AGENTS.md`, under `## Moved from CLAUDE.md`, and delete the file. Xaden owns only its marked block; `xaden/RULES.md` is generated from the pinned version and must not be edited.
 Pinning leaves `AGENTS.md` unchanged, repeated adoption is refused without rewriting it, and removal preserves text outside the block,
 even when the footprint says `created-block`. See [Add Xaden to a repository]({{< relref "docs/developer-guide/add-xaden-to-a-repository" >}}).
 
@@ -51,8 +52,8 @@ One line per place outside `xaden/` that Xaden changed, so `xaden project remove
 |------|---------|----------------|
 | `block` | a marked block in a file that existed | removes the block |
 | `created-block` | a marked block in a file Xaden created | removes the block, and the file if nothing else is left |
-| `line` | the line `@AGENTS.md` in an existing `CLAUDE.md` | removes the line |
-| `created-line` | `CLAUDE.md` created by Xaden | removes the line, and the file if nothing else is left |
+| `line` | the line `@AGENTS.md` in an existing `CLAUDE.md` (written by an older Xaden; `xaden project pin` drops it) | removes the line |
+| `created-line` | `CLAUDE.md` created by an older Xaden | removes the line, and the file if nothing else is left |
 | `hook-block` | a block in a hook file of the repository (husky) | removes the block, and the file if only a shebang is left |
 | `file` | a file Xaden added, such as the workflow | deletes it |
 | `preset-file` | a configuration file of a preset | deletes it |

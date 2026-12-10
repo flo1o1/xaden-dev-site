@@ -144,8 +144,8 @@ $bad"
 
 # check_rule_file: Xaden REQ-112, this repository's rule file says the user merges and the site's main mirrors Xaden's main.
 check_rule_file() {
-  grep -q 'the user merges' "$SCRIPTS/../CLAUDE.md" || die "Xaden REQ-112: CLAUDE.md no longer says the user merges"
-  grep -q "must show what Xaden's .main. does" "$SCRIPTS/../CLAUDE.md" || die "Xaden REQ-112: CLAUDE.md no longer says the site's main mirrors Xaden's main"
+  grep -q 'the user merges' "$SCRIPTS/../AGENTS.md" || die "Xaden REQ-112: AGENTS.md no longer says the user merges"
+  grep -q "must show what Xaden's .main. does" "$SCRIPTS/../AGENTS.md" || die "Xaden REQ-112: AGENTS.md no longer says the site's main mirrors Xaden's main"
 }
 
 # check_internal_links: REQ-002, every link to a page of this site, and every #anchor in one, resolves.

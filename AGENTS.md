@@ -1,4 +1,6 @@
-# CLAUDE.md — xaden-dev-site
+# AGENTS.md — xaden-dev-site
+
+Rules for every AI assistant working on this repository. There is no `CLAUDE.md`: while one exists, Claude Code skips this file (Xaden REQ-193).
 
 Static Hugo site for https://xaden.dev. See `README.md` for build, check and publish.
 

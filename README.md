@@ -44,7 +44,7 @@ scripts/check-site.sh
 | `static/` | Files copied as they are, such as `security.txt` and the `CNAME` for xaden.dev |
 | `docs/requirements/` | What the site must do, one file per requirement |
 | `docs/threat-model.md`, `SECURITY.md` | Security of the site and how to report a problem |
-| `CLAUDE.md` | Rules for AI assistants working on this repository |
+| `AGENTS.md` | Rules for AI assistants working on this repository; Claude Code reads it too, so there is no `CLAUDE.md` |
 
 ## Prepare the site for a release that is not published yet
 
