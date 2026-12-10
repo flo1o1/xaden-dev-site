@@ -74,7 +74,7 @@ It reads the pull request as Git data; it does not check out or execute its file
 on the default branch for this independent gate to block a merge. Older projects need the workflow offered by `xaden project pin` as
 `xaden-settings.yml-dist`; see [Troubleshooting]({{< relref "docs/troubleshooting#ci-fails-with-check-settings-changed" >}}).
 
-On Forgejo Actions both workflows work unchanged from `.forgejo/workflows/`: Forgejo also runs `pull_request_target` from the default branch, and `xaden-settings.yml` reads the pull request's timeline from the Forgejo API with `curl` instead of `gh`. Set the runner label in `runs-on`; `xaden project pin` keeps it. The Forgejo path is tested against the API's format, not yet on a Forgejo instance. Setup: [Add Xaden to a repository]({{< relref "docs/developer-guide/add-xaden-to-a-repository" >}}).
+On Forgejo Actions both workflows work unchanged from `.forgejo/workflows/`: Forgejo also runs `pull_request_target` from the default branch, and `xaden-settings.yml` reads the pull request's timeline from the Forgejo API with `curl` instead of `gh`. Set the runner label in `runs-on`; `xaden project pin` keeps it. The Forgejo path ran on a self-hosted Forgejo 17 instance with its own runner: adopt, green and red pull requests, the label, a push after the label and a delegated check. Setup: [Add Xaden to a repository]({{< relref "docs/developer-guide/add-xaden-to-a-repository" >}}).
 
 In the pre-commit hook a `check.*` line that differs from the last commit runs only after a yes.
 
